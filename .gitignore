@@ -1,0 +1,30 @@
+# Wynik kompilacji
+build/
+PracaDyplomowa.pdf
+
+# Cache minted (domyślna lokalizacja i build/.minted)
+_minted-*/
+build/.minted/
+
+# Pliki pomocnicze LaTeX (gdy powstaną poza build/)
+*.aux
+*.log
+*.toc
+*.lof
+*.lot
+*.bcf
+*.run.xml
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.out
+
+# Automatyczna konwersja EPS → PDF (LuaLaTeX / graphicx)
+*-eps-converted-to.pdf
+
+# Edytor
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
