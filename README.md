@@ -1,13 +1,5 @@
-# Szablon pracy dyplomowej WETI PG (LaTeX)
-
-Szablon pracy dyplomowej (inżynierskiej / magisterskiej) zgodny z formatką WETI PG
-v3.0 (ZR 45/2024), przystosowany do **budowania lokalnie** jedną komendą (`make`)
-i do wygodnej pracy w **VS Code + LaTeX Workshop**.
-
-> **Licencja formatki:** formatka WETI PG jest do użytku wewnętrznego wydziału
-> (patrz nagłówek `main.tex`) — nie publikuj tego repozytorium publicznie
-> (GitHub public, publiczny Overleaf itp.). Trzymaj je jako prywatne.
-
+# Szablon pracy dyplomowej (LaTeX)
+Szablon pracy dyplomowej (inżynierskiej / magisterskiej)
 ## Struktura
 
 ```
@@ -21,7 +13,8 @@ img/                  # rysunki
 other/                # pliki źródłowe wstawiane do pracy (np. listingi kodu)
 fonts/                # Arial (wymagany przez formatkę)
 latexmkrc             # konfiguracja budowania (LuaLaTeX, biber, -shell-escape, katalog build/)
-Makefile              # make / make clean / make view / make install
+Makefile              # make / make install / make view / make clean / make doctor
+tools/                # skrypty instalacji (Linux, Windows) i diagnostyki
 .vscode/              # ustawienia LaTeX Workshop + rekomendowane rozszerzenia
 ```
 
@@ -45,34 +38,20 @@ Makefile              # make / make clean / make view / make install
 Wymagania: **LuaLaTeX** (TeX Live ≥ 2022), `latexmk`, `biber`, Python z **Pygments**
 (dla pakietu `minted`, wymaga `-shell-escape` — jest już włączone w `latexmkrc`).
 
-### Instalacja zależności
+### Instalacja zależności — `make install`
 
-**Debian / Ubuntu / WSL (Ubuntu):**
+`make install`
 
-```bash
+**Windows — pierwszy raz** `make` jeszcze nie istnieje, więc w PowerShellu:
+
+```powershell
+winget install --id ezwinports.make -e      # GNU make
+# zamknij i otwórz terminal ponownie
 make install
+# zamknij i otwórz terminal ponownie (nowy PATH)
+make doctor
+make
 ```
-
-(instaluje `latexmk texlive-luatex texlive-lang-polish texlive-bibtex-extra
-texlive-latex-extra texlive-fonts-recommended biber python3-pygments`, wymaga sudo).
-
-**Fedora:**
-
-```bash
-sudo dnf install latexmk biber python3-pygments texlive-luatex texlive-polyglossia \
-    texlive-hyphen-polish 'tex(luavlna.sty)' 'tex(biblatex.sty)' 'tex(iso-numeric.bbx)' \
-    'tex(csquotes.sty)' 'tex(minted.sty)' 'tex(enumitem.sty)' 'tex(multirow.sty)' \
-    'tex(appendix.sty)' 'tex(pdfpages.sty)' 'tex(titlesec.sty)' 'tex(unicode-math.sty)'
-```
-
-Jeśli przy budowaniu brakuje jeszcze jakiegoś pakietu (`! LaTeX Error: File 'xyz.sty' not found`),
-doinstaluj go: `sudo dnf install 'tex(xyz.sty)'`. Najprostsza (ale duża, kilka GB)
-alternatywa: `sudo dnf install texlive-scheme-full latexmk python3-pygments`.
-
-**Windows (natywnie):** zainstaluj [TeX Live](https://tug.org/texlive/windows.html)
-(pełny schemat — zawiera `latexmk`, `biber` i Perla) oraz Pythona i `pip install pygments`.
-Zamiast `make` uruchamiaj `latexmk main.tex` (wynik: `build/main.pdf`) albo buduj z VS Code.
-Prościej: użyj WSL i instrukcji dla Ubuntu.
 
 ### Budowanie
 
@@ -80,14 +59,8 @@ Prościej: użyj WSL i instrukcji dla Ubuntu.
 make          # → PracaDyplomowa.pdf (pliki pośrednie w build/)
 make view     # zbuduj i otwórz PDF
 make clean    # usuń build/, cache minted i wynikowy PDF
+make doctor   # diagnostyka narzędzi
 ```
-
-`make` wywołuje `latexmk`, który sam uruchamia LuaLaTeX i biber tyle razy, ile trzeba
-(spis treści, odwołania, bibliografia). Całą konfigurację trzyma `latexmkrc` —
-tego samego pliku używa VS Code, więc wynik z edytora i z terminala jest identyczny.
-
-Błędy kompilacji: `build/main.log` (szukaj linii zaczynających się od `!`).
-Przy dziwnych błędach po zmianach w bibliografii lub `minted` pomaga `make clean && make`.
 
 ## VS Code — rozszerzenia i konfiguracja
 
