@@ -38,17 +38,26 @@ tools/                # skrypty instalacji (Linux, Windows) i diagnostyki
 Wymagania: **LuaLaTeX** (TeX Live ≥ 2022), `latexmk`, `biber`, Python z **Pygments**
 (dla pakietu `minted`, wymaga `-shell-escape` — jest już włączone w `latexmkrc`).
 
+> **Katalog projektu:** wszystkie polecenia `make …` uruchamiaj w katalogu projektu
+> (tam, gdzie leży `Makefile` i `main.tex`) — inaczej dostaniesz
+> `make: *** No targets specified and no makefile found`. Przejdź do niego poleceniem
+> `cd <ścieżka do katalogu projektu>` (np. `cd C:\Users\<Ty>\Szablon_Inzynierki` albo
+> `cd ~/Szablon_Inzynierki`; ścieżkę ze spacjami weź w cudzysłów). Terminal otwarty w VS Code (*Terminal → New Terminal*) startuje
+> już w katalogu projektu. Po zamknięciu i ponownym otwarciu terminala wejdź do niego jeszcze raz.
+
 ### Instalacja zależności — `make install`
 
-`make install`
+`make install` (w katalogu projektu)
 
 **Windows — pierwszy raz** `make` jeszcze nie istnieje, więc w PowerShellu:
 
 ```powershell
-winget install --id ezwinports.make -e      # GNU make
+winget install --id ezwinports.make -e      # GNU make (dowolny katalog)
 # zamknij i otwórz terminal ponownie
+cd <ścieżka do katalogu projektu>
 make install
 # zamknij i otwórz terminal ponownie (nowy PATH)
+cd <ścieżka do katalogu projektu>
 make doctor
 make
 ```
@@ -56,6 +65,7 @@ make
 ### Budowanie
 
 ```bash
+cd <ścieżka do katalogu projektu>
 make          # → PracaDyplomowa.pdf (pliki pośrednie w build/)
 make view     # zbuduj i otwórz PDF
 make clean    # usuń build/, cache minted i wynikowy PDF
@@ -88,8 +98,33 @@ Ustawienia w `.vscode/settings.json` (już w repo):
 Jeśli nie chcesz budowania przy każdym zapisie (duża praca, wolniejszy komputer), zmień
 `"latex-workshop.latex.autoBuild.run"` na `"never"` i buduj `Ctrl+Alt+B`.
 
-**WSL:** otwórz repo przez rozszerzenie *WSL* (`code .` z terminala WSL) — LaTeX Workshop
+**WSL:** otwórz repo przez rozszerzenie *WSL* (`code .` z terminala WSL, uruchomione
+w katalogu projektu) — LaTeX Workshop
 uruchomi wtedy `latexmk` z dystrybucji Linuksa.
 
 Inne edytory (TeXstudio itp.): ustaw kompilację na `latexmk` (albo
 `lualatex -shell-escape` + `biber`), plik główny `main.tex`.
+
+## Windows: skrypty PowerShell są zablokowane
+
+Błąd w stylu *„running scripts is disabled on this system”* / *„uruchamianie skryptów jest
+wyłączone w tym systemie”* oznacza, że zasada *ExecutionPolicy* nie pozwala uruchamiać
+skryptów `.ps1` (domyślnie Windows ma `Restricted`). `make install` omija to samo
+(`-ExecutionPolicy Bypass`), ale ręczne uruchamianie skryptów wymaga zmiany.
+
+Sprawdzenie i włączenie — w zwykłym PowerShellu, w dowolnym katalogu (bez administratora,
+tylko dla Twojego konta):
+
+```powershell
+Get-ExecutionPolicy -List                                              # obecne ustawienia
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned   # potwierdź: T / Y
+Get-ExecutionPolicy                                                    # powinno być RemoteSigned
+```
+
+- **Szablon pobrany jako ZIP** — pliki są oznaczone jako „z internetu” i `RemoteSigned`
+  ich nie uruchomi. Odblokuj je — **w katalogu projektu** (ścieżka `tools\` jest względna):
+  `cd <ścieżka do katalogu projektu>`, potem `Get-ChildItem tools\*.ps1 | Unblock-File`
+- **Wartość w wierszu `MachinePolicy` lub `UserPolicy`** — zasadę wymusza administrator
+  (zasady grupy, częste na komputerach uczelni/firmy). `Set-ExecutionPolicy` jej nie zmieni
+  i nie zadziała wtedy nawet `make install`. Poproś administratora o `RemoteSigned` albo
+  pracuj na innym komputerze lub w WSL (`make install` jak na Linuksie).
