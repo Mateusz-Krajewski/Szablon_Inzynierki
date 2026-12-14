@@ -1,4 +1,4 @@
-# Instalacja zależności LaTeX na Windows (winget): MiKTeX, Strawberry Perl, Python.
+﻿# Instalacja zależności LaTeX na Windows (winget): MiKTeX, Strawberry Perl, Python.
 # Uruchamiane przez `make install` (albo ręcznie: powershell -ExecutionPolicy Bypass -File tools\install-windows.ps1).
 $ErrorActionPreference = 'Stop'
 

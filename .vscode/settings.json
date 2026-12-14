@@ -27,6 +27,10 @@
     "editor.formatOnSave": false
   },
   "files.encoding": "utf8",
+  // Windows PowerShell 5.1 czyta .ps1 bez BOM jako ANSI -> polskie znaki/myślniki psują skrypt
+  "[powershell]": {
+    "files.encoding": "utf8bom"
+  },
   "files.exclude": {
     "build/": true
   },
